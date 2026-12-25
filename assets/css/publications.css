@@ -4,12 +4,25 @@
   max-width: none;
   left: 65%;
   transform: translateX(-65%);
-  object-position: center calc(72% - 33px);
+  /* Frame the slide and speaker with the audience along the bottom. */
+  object-position: center bottom;
+}
+
+@media (min-width: 1160px) {
+  .publications-page .page-masthead-photo {
+    object-position: center -32vw;
+  }
 }
 
 .presentations {
   max-width: 1020px;
   padding-block: 1.6rem 2.25rem;
+}
+
+.presentations-intro {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 .presentation-explorer {
@@ -341,7 +354,6 @@
   .publications-page .page-masthead-photo {
     width: 860px;
     left: 70%;
-    object-position: center calc(68% - 96px);
   }
 }
 

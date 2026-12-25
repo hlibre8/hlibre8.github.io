@@ -1006,7 +1006,7 @@ a {
 }
 
 .research-page .page-lead {
-  gap: 1.25rem 3rem;
+  display: block;
   margin-bottom: 2.25rem;
 }
 
@@ -1016,20 +1016,11 @@ a {
 
 .research-theme {
   --number-width: 2.75rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.research-theme summary {
   display: grid;
-  grid-template-columns: var(--number-width) 1fr 1.5rem;
+  grid-template-columns: var(--number-width) 1fr;
   align-items: center;
   padding: 1.4rem 0;
-  list-style: none;
-  cursor: pointer;
-}
-
-.research-theme summary::-webkit-details-marker {
-  display: none;
+  border-bottom: 1px solid var(--line);
 }
 
 .research-theme .theme-number {
@@ -1041,41 +1032,9 @@ a {
 
 .research-theme h3 {
   margin: 0;
-  padding-right: 1rem;
   font-size: 1.375rem;
   line-height: 1.3;
   letter-spacing: 0;
-  transition: color 160ms ease;
-}
-
-.research-theme summary:is(:hover, :focus-visible) h3 {
-  color: var(--accent-dark);
-}
-
-.research-theme summary::after {
-  content: "+";
-  color: var(--accent);
-  font-size: 1.75rem;
-  line-height: 1;
-  text-align: center;
-}
-
-.research-theme[open] summary::after {
-  content: "\2212";
-}
-
-.research-theme .theme-methods {
-  display: block;
-  margin-top: 0.65rem;
-  color: var(--ink);
-  font-size: 0.9375rem;
-}
-
-.research-theme > p {
-  max-width: 76ch;
-  margin: 0 1.5rem 1.5rem var(--number-width);
-  color: var(--muted);
-  line-height: 1.65;
 }
 
 @media (max-width: 760px) {
@@ -1085,10 +1044,6 @@ a {
 
   .research-theme h3 {
     font-size: 1.125rem;
-  }
-
-  .research-theme > p {
-    margin-right: 0;
   }
 }
 
