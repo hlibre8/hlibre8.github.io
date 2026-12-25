@@ -3,7 +3,7 @@
 
   Maintenance flow:
   1. Put a new image in assets/images/gallery/.
-  2. Add its title/date/type and optional location to assets/js/gallery-data.js.
+  2. Add its alt text, date, type, and location to assets/js/gallery-data.js.
   3. Commit and push. This page reads gallery-data.js directly.
 */
 (() => {
@@ -39,10 +39,8 @@
   let renderFrame = 0;
 
   const lightboxImage = lightbox.querySelector('[data-lightbox-image]');
-  const lightboxTitle = lightbox.querySelector('[data-lightbox-title]');
   const lightboxMeta = lightbox.querySelector('[data-lightbox-meta]');
   const lightboxLocation = lightbox.querySelector('[data-lightbox-location]');
-  const lightboxCaption = lightbox.querySelector('[data-lightbox-caption]');
   const closeButton = lightbox.querySelector('[data-lightbox-close]');
   const prevButton = lightbox.querySelector('[data-lightbox-prev]');
   const nextButton = lightbox.querySelector('[data-lightbox-next]');
@@ -84,15 +82,11 @@
     if (!item) return;
     activeIndex = index;
     lightboxImage.src = item.image;
-    lightboxImage.alt = item.title || item.location || item.type || '';
-    lightboxTitle.textContent = item.title || '';
-    lightboxTitle.hidden = !item.title;
+    lightboxImage.alt = item.alt || item.location || item.type || '';
     lightboxLocation.textContent = item.location || '';
     lightboxLocation.hidden = !item.location;
     lightboxMeta.textContent = item.date || '';
     lightboxMeta.hidden = !item.date;
-    lightboxCaption.textContent = item.caption || '';
-    lightboxCaption.hidden = !item.caption;
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lightbox-open');
     closeButton.focus({ preventScroll: true });
@@ -114,22 +108,16 @@
     const button = document.createElement('button');
     button.className = `gallery-item${item.featured ? ' is-featured' : ''}`;
     button.type = 'button';
-    button.setAttribute('aria-label', `Open ${item.title || item.location || 'gallery image'}`);
+    button.setAttribute('aria-label', `Open image ${index + 1}: ${item.alt || item.location || item.type}`);
 
     const image = document.createElement('img');
     image.addEventListener('load', () => updateAspectRatio(item, image), { once: true });
     image.src = item.image;
-    image.alt = item.title || item.location || '';
+    image.alt = item.alt || item.location || '';
     image.loading = 'lazy';
     image.decoding = 'async';
 
     button.append(image);
-    if (item.title) {
-      const overlay = document.createElement('span');
-      overlay.className = 'gallery-item-title';
-      overlay.textContent = item.title;
-      button.append(overlay);
-    }
     button.addEventListener('click', () => openLightbox(index));
     return button;
   };

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hossein Libre’s research presentations, invited talks and conference posters in materials science.">
+  <title>Presentations | Hossein Libre</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/css/publications.css">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/vendor/leaflet/leaflet.js"></script>
+  <script defer src="assets/js/map-boundaries.js"></script>
+  <script defer src="assets/js/publications.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header always-solid" aria-label="Main navigation">
+    <div class="nav-shell">
+      <a class="brand" href="index.html">Hossein Libre</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav">
+        <a href="about.html">About</a>
+        <a href="research.html">Research</a>
+        <a href="publications.html" aria-current="page">Presentations</a>
+        <a href="news.html">News</a>
+        <a href="glass.html">Glass</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="interior-main publications-page" id="main-content">
+    <section class="page-masthead">
+      <img class="page-masthead-photo" src="assets/images/presentations-bioplex.jpg" alt="Hossein Libre presenting his tissue engineering research at the Missouri S&amp;T Bioinnovation Dinner">
+      <div class="page-masthead-content">
+        <p class="eyebrow">Presentations</p>
+        <h1>Talks and posters.</h1>
+      </div>
+    </section>
+
+    <section class="page-body content-shell presentations" aria-label="Talks and posters">
+      <div class="presentation-explorer">
+        <div id="talk-map" role="region" aria-label="World map of presentation venues"></div>
+        <div class="pin-preview" hidden aria-hidden="true"></div>
+        <button type="button" class="world-view" title="Reset map view" aria-label="Reset map view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+        </button>
+        <div class="map-panel">
+          <div class="map-overview">
+            <div class="map-tools">
+              <div class="map-filters" role="group" aria-label="Presentation filters">
+                <button type="button" aria-pressed="true">All</button>
+                <button type="button" aria-pressed="false">Invited</button>
+                <button type="button" aria-pressed="false">Oral</button>
+                <button type="button" aria-pressed="false">Poster</button>
+              </div>
+              <div class="map-totals" role="status"></div>
+              <button type="button" class="legend-toggle" aria-expanded="false" aria-controls="map-key">Legend</button>
+              <button class="browse-talks" type="button">Browse presentations <span aria-hidden="true">›</span></button>
+            </div>
+            <div class="map-key" id="map-key" hidden>
+              <span class="key-oral">Oral</span>
+              <span class="key-poster">Poster</span>
+              <span class="key-both">Both formats</span>
+              <span class="key-count">Presentations at this location</span>
+            </div>
+          </div>
+          <div class="map-detail" hidden>
+            <div class="panel-line">
+              <div class="detail-heading">
+                <img alt="">
+                <h2 class="detail-city"></h2>
+              </div>
+              <div class="detail-controls">
+                <button type="button" title="Previous presentation" aria-label="Previous presentation">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <span class="detail-position"></span>
+                <button type="button" title="Next presentation" aria-label="Next presentation">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <button type="button" title="Close presentation" aria-label="Close presentation">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="detail-content" aria-live="polite"></div>
+          </div>
+        </div>
+        <noscript>Enable JavaScript to view the interactive presentation map.</noscript>
+      </div>
+
+      <!-- Each entry supplies one presentation to the map. Add new cities in publications.js. -->
+      <template id="presentations">
+        <li>
+          <p class="presentation-meta"><time datetime="2026-09-22">Sep 22, 2026</time> · <span>Oral</span></p>
+          <h3>Time-Temperature Control of Pyrolytic Carbon (PyC) Fiber-Interphase Coatings for UHTCMCs</h3>
+          <p><strong>Hossein Libre</strong>, Jeremy Watts, Eric Bohannan, David Lipke, Greg Hilmas, Jason Lonergan</p>
+          <p>ECerS Shaping10 Conference · <span class="venue">Padova</span>, Italy</p>
+        </li>
+        <li>
+          <p class="presentation-meta"><time datetime="2026-09-22">Sep 22, 2026</time> · <span>Poster</span></p>
+          <h3>Time and Temperature Effects on CVD Pyrolytic Carbon Coatings for UHTCMCs</h3>
+          <p><strong>Hossein Libre</strong>, Jeremy Watts, Eric Bohannan, David Lipke, Greg Hilmas, Jason Lonergan</p>
+          <p>ECerS Shaping10 Conference · <span class="venue">Padova</span>, Italy</p>
+        </li>
+        <li>
+          <p class="presentation-meta"><time datetime="2026-03-17">Mar 17, 2026</time> · <span>Poster</span> · <span>1st Place, Structural Materials Division</span></p>
+          <h3>PyC Interphase Fabrication in CMCs Using Hot-Wall CVD</h3>
+          <p><strong>Hossein Libre</strong>, Jason Lonergan, Greg Hilmas</p>
+          <p>TMS 2026 Annual Meeting &amp; Exhibition · <span class="venue">San Diego</span>, CA</p>
+        </li>
+        <li>
+          <p class="presentation-meta"><time datetime="2026-03-12">Mar 12, 2026</time> · <span>Poster</span> · <span>Invited</span></p>
+          <h3>Enabling High-Temperature Hypersonic Aerospace Materials: Process Control of Fiber Interphases in Ceramic Matrix Composites</h3>
+          <p><strong>Hossein Libre</strong>, Jason Lonergan, Greg Hilmas</p>
+          <p>UM System Undergraduate Research Day at the Capitol · <span class="venue">Jefferson City</span>, MO</p>
+        </li>
+        <li>
+          <p class="presentation-meta"><time datetime="2025-10-18">Oct 18, 2025</time> · <span>Oral</span> · <span>Invited</span></p>
+          <h3>Kinetics of Polymer Induced Condensation (PICON)</h3>
+          <p><strong>Hossein Libre</strong>, Riya Singh, Aoon Rizvi, Joe Patterson</p>
+          <p>Rice University Gulf Coast Undergraduate Research Symposium (GCURS) – Materials Science &amp; Nanoengineering Division · <span class="venue">Houston</span>, TX</p>
+        </li>
+        <li>
+          <p class="presentation-meta"><time datetime="2025-09-29">Sep 29, 2025</time> · <span>Oral</span></p>
+          <h3>Kinetics of Polymer Induced Condensation (PICON)</h3>
+          <p><strong>Hossein Libre</strong>, Riya Singh, Aoon Rizvi, Joe Patterson</p>
+          <p>Materials Science and Technology (MS&amp;T25) – Undergraduate Speaking Contest · <span class="venue">Columbus</span>, OH</p>
+        </li>
+        <li>
+          <p class="presentation-meta"><time datetime="2025-04-09">Apr 9, 2025</time> · <span>Oral</span> · <span>Invited</span></p>
+          <h3>Strong. Smart. Scalable. Rethinking Tissue Engineering.</h3>
+          <p><strong>Hossein Libre</strong></p>
+          <p>Missouri S&amp;T Bioplex Groundbreaking · <span class="venue">Rolla</span>, MO</p>
+        </li>
+        <li>
+          <p class="presentation-meta"><time datetime="2025-04-02">Apr 2, 2025</time> · <span>Poster</span></p>
+          <h3>Designing PISA-Based 3D Printable Resins for Resorbable Tissue Engineering Scaffolds</h3>
+          <p><strong>Hossein Libre</strong>, Jimmy Yeng, Aaron Priester, Anthony Convertine</p>
+          <p>Miners Solving for Tomorrow Conference 2025 · <span class="venue">Rolla</span>, MO</p>
+        </li>
+        <li>
+          <p class="presentation-meta"><time datetime="2025-03-14">Mar 14, 2025</time> · <span>Poster</span></p>
+          <h3>Designing PISA-Based 3D Printable Resins for Resorbable Tissue Engineering Scaffolds</h3>
+          <p><strong>Hossein Libre</strong>, Jimmy Yeng, Aaron Priester, Anthony Convertine</p>
+          <p>UM System NextGen PATHWAYS 2025 Symposium · <span class="venue">Kansas City</span>, MO</p>
+        </li>
+        <li>
+          <p class="presentation-meta"><time datetime="2025-03-13">Mar 13, 2025</time> · <span>Poster</span> · <span>Invited</span></p>
+          <h3>Development of Perfusable Vascular Networks in 3D Printed Tissues Using Polymerization-Induced Self-Assembly (PISA) Printing</h3>
+          <p><strong>Hossein Libre</strong>, Jimmy Yeng, Aaron Priester, Anthony Convertine</p>
+          <p>UM System Undergraduate Research Day at the Capitol · <span class="venue">Jefferson City</span>, MO</p>
+        </li>
+        <li>
+          <p class="presentation-meta"><time datetime="2025-02-25">Feb 25, 2025</time> · <span>Poster</span></p>
+          <h3>Dibenzothiophene Sulfones as Low Potential Anolytes for Non-Aqueous Redox Flow Batteries</h3>
+          <p>Trevor Larkin, <strong>Hossein Libre</strong>, Rohit Jadhav, Shelley Minteer</p>
+          <p>MOCAP Annual Summit 2025 · <span class="venue">Rolla</span>, MO</p>
+        </li>
+        <li>
+          <p class="presentation-meta"><time datetime="2024-10-08">Oct 8, 2024</time> · <span>Poster</span></p>
+          <h3>3D Printing Physically Cross-Linked Materials for Biomedical Applications</h3>
+          <p><strong>Hossein Libre</strong>, Jimmy Yeng, Aaron Priester, Anthony Convertine</p>
+          <p>Materials Science and Technology (MS&amp;T24) · <span class="venue">Pittsburgh</span>, PA</p>
+        </li>
+      </template>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-shell"><span>© <span data-current-year></span> Hossein Libre</span></div></footer>
+</body>
+</html>

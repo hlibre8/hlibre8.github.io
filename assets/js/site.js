@@ -5,7 +5,6 @@
 
   const header = document.querySelector('.site-header');
   const heroStage = document.querySelector('.hero-stage');
-  const aboutPanel = document.querySelector('.about-panel');
   const scrollCue = document.querySelector('.scroll-cue');
   const menuButton = document.querySelector('.menu-button');
   const nav = document.querySelector('.primary-nav');
@@ -16,7 +15,7 @@
     : [];
 
   const normalizeHomeScroll = () => {
-    if (!isHomePage) return;
+    if (!isHomePage || (window.location.hash && window.location.hash !== '#about')) return;
     if (window.location.hash === '#about') {
       history.replaceState(null, '', homeUrl);
     }
@@ -29,13 +28,8 @@
     const inWhiteContent = heroStage ? window.scrollY >= heroStage.offsetHeight - headerHeight : hasScrolled;
 
     if (header && !header.classList.contains('always-solid')) {
-      header.classList.remove('is-solid');
+      header.classList.toggle('over-intro', isHomePage && window.scrollY > 16 && !inWhiteContent);
       header.classList.toggle('is-scrolled', inWhiteContent);
-    }
-
-    if (heroStage && aboutPanel) {
-      const shouldShow = window.scrollY < heroStage.offsetHeight;
-      aboutPanel.classList.toggle('is-visible', shouldShow);
     }
 
     if (scrollCue) {
@@ -62,11 +56,17 @@
     return new Intl.DateTimeFormat('en-US', options).format(parsed);
   };
 
-  const appendNewsTitle = (heading, item) => {
+  const appendNewsTitle = (heading, item, showLabel = false) => {
     if (item.link) {
       const link = document.createElement('a');
       link.href = item.link;
       link.textContent = item.title;
+      if (showLabel) {
+        const label = document.createElement('span');
+        label.className = 'home-news-link';
+        label.textContent = 'Link';
+        link.append(label);
+      }
       heading.append(link);
       return;
     }
@@ -91,7 +91,7 @@
       copy.className = 'home-news-copy';
 
       const title = document.createElement('h3');
-      appendNewsTitle(title, item);
+      appendNewsTitle(title, item, true);
 
       const summary = document.createElement('p');
       summary.textContent = item.summary || item.description || '';
@@ -126,27 +126,88 @@
 
       entry.append(time, title, description);
 
-      if (item.image) {
+      if (item.link) {
+        const links = document.createElement('div');
+        links.className = 'news-links';
+        const sources = [{ href: item.link, label: item.linkLabel }, ...(item.extraLinks || [])];
+        links.textContent = sources.length > 1 ? 'Links:' : 'Link:';
+        sources.forEach(({ href, label }) => {
+          const source = document.createElement('a');
+          source.href = href;
+          source.textContent = label || 'Read more';
+          links.append(source);
+        });
+        entry.append(links);
+      }
+
+      const photos = item.photos || (item.image ? [item] : []);
+      const gallery = document.createElement('div');
+      gallery.className = 'news-photos';
+      photos.forEach((photo) => {
         const figure = document.createElement('figure');
         figure.className = 'news-feed-figure';
 
         const image = document.createElement('img');
-        image.src = item.image;
-        image.alt = item.imageAlt || '';
+        image.loading = 'lazy';
+        image.src = photo.image;
+        image.alt = photo.imageAlt || '';
         figure.append(image);
 
-        if (item.caption) {
+        if (photo.caption) {
           const caption = document.createElement('figcaption');
-          caption.textContent = item.caption;
+          caption.textContent = photo.caption;
           figure.append(caption);
         }
 
-        entry.append(figure);
-      }
+        gallery.append(figure);
+      });
+      if (photos.length) entry.append(gallery);
 
       feed.append(entry);
     });
   };
+
+  const navElements = {
+    About: ['O', 8],
+    Research: ['Ar', 18],
+    Presentations: ['Ta', 73],
+    News: ['Ne', 10],
+    Glass: ['La', 57],
+    Contact: ['N', 7]
+  };
+
+  nav?.querySelectorAll('a').forEach((link) => {
+    const label = link.textContent.trim();
+    const element = navElements[label];
+    if (!element) return;
+
+    const [symbol, number] = element;
+    const start = label.toLowerCase().indexOf(symbol.toLowerCase());
+    if (start < 0) return;
+    const end = start + symbol.length;
+
+    // Keep the original word in flow so the other links never move.
+    const before = document.createElement('span');
+    const letters = document.createElement('span');
+    const original = document.createElement('span');
+    const after = document.createElement('span');
+    const tile = document.createElement('span');
+    before.className = 'nav-before';
+    before.textContent = label.slice(0, start);
+    letters.className = 'nav-letters';
+    original.className = 'nav-original';
+    original.textContent = label.slice(start, end);
+    after.className = 'nav-after';
+    after.textContent = label.slice(end);
+    tile.className = 'nav-tile';
+    tile.dataset.number = number;
+    tile.dataset.symbol = symbol;
+    tile.setAttribute('aria-hidden', 'true');
+    letters.append(original, tile);
+    link.setAttribute('aria-label', label);
+    link.style.setProperty('--nav-shift', symbol.length === 1 ? '14px' : '11px');
+    link.replaceChildren(before, letters, after);
+  });
 
   if (menuButton && nav) {
     menuButton.addEventListener('click', () => {
@@ -169,8 +230,7 @@
       event.preventDefault();
       closeMenu();
       history.replaceState(null, '', homeUrl);
-      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-      if (aboutPanel) aboutPanel.classList.add('is-visible');
+      window.scrollTo({ top: 0, left: 0 });
       updateScrollState();
     });
   });
